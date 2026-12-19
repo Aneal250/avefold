@@ -1,0 +1,449 @@
+/* ---------- Theme tokens ---------- */
+:root {
+  color-scheme: light;
+  --navy: #090c16;
+  --blue: #3b83f6;
+  --page: #f5f7fb;
+  --surface: #fff;
+  --text: #101727;
+  --muted: #657087;
+  --line: #e6eaf1;
+  --tint: #edf4ff;
+  --portrait-bg: #dce9fa;
+  --shadow: 0 24px 70px rgb(23 40 70 / 10%);
+  --radius-card: 22px;
+  --ease-ui: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --duration-ui: 220ms;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #090c16;
+  --surface: #111725;
+  --text: #f2f5fb;
+  --muted: #a5afc1;
+  --line: #283247;
+  --tint: #172744;
+  --portrait-bg: #243b5e;
+  --shadow: 0 24px 70px rgb(0 0 0 / 30%);
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  transition:
+    background-color var(--duration-ui) var(--ease-ui),
+    color var(--duration-ui) var(--ease-ui);
+}
+
+/* ---------- Navigation and theme control ---------- */
+.navbar {
+  display: flex;
+  min-height: 76px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-inline: max(24px, calc((100vw - 1080px) / 2));
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+  transition:
+    background-color var(--duration-ui) var(--ease-ui),
+    border-color var(--duration-ui) var(--ease-ui);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: var(--text);
+  font-size: 0.95rem;
+  font-weight: 720;
+  letter-spacing: -0.02em;
+}
+
+.brand-mark {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: 11px;
+  background: var(--navy);
+  color: #fff;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.toggle {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 0 13px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 650;
+  cursor: pointer;
+  transition:
+    transform 160ms var(--ease-ui),
+    background-color var(--duration-ui) var(--ease-ui),
+    border-color var(--duration-ui) var(--ease-ui);
+}
+
+.toggle:hover {
+  transform: translateY(-1px);
+}
+
+.toggle:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+
+.toggle svg {
+  width: 17px;
+  height: 17px;
+}
+
+.theme-icon-moon,
+[data-theme="dark"] .theme-icon-sun {
+  display: none;
+}
+
+[data-theme="dark"] .theme-icon-moon {
+  display: block;
+}
+
+/* ---------- Profile card ---------- */
+main {
+  width: min(780px, calc(100% - 40px));
+  margin: clamp(46px, 9vh, 94px) auto 64px;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 16px;
+  color: var(--blue);
+  font-size: 0.75rem;
+  font-weight: 760;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.eyebrow::before {
+  width: 22px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  content: "";
+}
+
+.card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  animation: card-enter 420ms var(--ease-ui) both;
+  transition:
+    background-color var(--duration-ui) var(--ease-ui),
+    border-color var(--duration-ui) var(--ease-ui),
+    box-shadow var(--duration-ui) var(--ease-ui),
+    transform var(--duration-ui) var(--ease-ui);
+}
+
+.card::before {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 5px;
+  background: var(--blue);
+  content: "";
+}
+
+.card-inner {
+  padding: clamp(28px, 6vw, 52px);
+}
+
+.profile-head {
+  display: grid;
+  grid-template-columns: 116px minmax(0, 1fr);
+  align-items: center;
+  gap: 27px;
+}
+
+.portrait {
+  display: block;
+  width: 116px;
+  height: 116px;
+  overflow: hidden;
+  border: 1px solid rgb(59 131 246 / 20%);
+  border-radius: 20px;
+  background: var(--portrait-bg);
+  box-shadow: 0 8px 22px rgb(9 12 22 / 12%);
+  object-fit: cover;
+}
+
+.availability {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 0.77rem;
+  font-weight: 650;
+}
+
+.availability::before {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: #35b878;
+  box-shadow: 0 0 0 3px rgb(53 184 120 / 12%);
+  content: "";
+}
+
+h1 {
+  margin: 9px 0 5px;
+  color: var(--text);
+  font-size: clamp(1.8rem, 5.4vw, 2.55rem);
+  letter-spacing: -0.055em;
+  line-height: 1.08;
+  overflow-wrap: anywhere;
+}
+
+.role {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1.03rem;
+  font-weight: 520;
+}
+
+.rule {
+  height: 1px;
+  margin: 32px 0 25px;
+  background: var(--line);
+}
+
+.section-title {
+  margin: 0 0 14px;
+  color: var(--text);
+  font-size: 0.77rem;
+  font-weight: 760;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.summary {
+  max-width: 660px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.98rem;
+  line-height: 1.8;
+}
+
+.skills-block {
+  margin-top: 28px;
+}
+
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.skill {
+  display: inline-flex;
+  min-height: 35px;
+  align-items: center;
+  padding: 0 13px;
+  border: 1px solid rgb(59 131 246 / 16%);
+  border-radius: 8px;
+  background: var(--tint);
+  color: var(--blue);
+  font-size: 0.83rem;
+  font-weight: 680;
+  transition:
+    border-color 160ms var(--ease-ui),
+    transform 160ms var(--ease-ui);
+}
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.footer-mark {
+  color: var(--blue);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+/* ---------- Responsive layouts ---------- */
+@media (max-width: 760px) {
+  .navbar {
+    min-height: 68px;
+    padding-inline: 24px;
+  }
+
+  main {
+    margin-top: clamp(38px, 7vh, 64px);
+  }
+
+  .card-inner {
+    padding: clamp(26px, 5vw, 40px);
+  }
+}
+
+@media (max-width: 560px) {
+  .navbar {
+    min-height: 66px;
+    padding-inline: 18px;
+  }
+
+  .nav-actions {
+    gap: 8px;
+  }
+
+  .toggle {
+    min-height: 38px;
+    padding-inline: 10px;
+  }
+
+  main {
+    width: min(780px, calc(100% - 30px));
+    margin: 44px auto;
+  }
+
+  .profile-head {
+    grid-template-columns: 82px minmax(0, 1fr);
+    gap: 17px;
+  }
+
+  .portrait {
+    width: 82px;
+    height: 82px;
+    border-radius: 16px;
+  }
+
+  .card-inner {
+    padding: 26px 22px;
+  }
+
+  .rule {
+    margin: 25px 0 21px;
+  }
+
+  .summary {
+    font-size: 0.92rem;
+    line-height: 1.72;
+  }
+
+  .card-footer {
+    margin-top: 26px;
+  }
+}
+
+@media (max-width: 390px) {
+  .brand {
+    gap: 8px;
+    font-size: 0.86rem;
+  }
+
+  .brand-mark {
+    width: 31px;
+    height: 31px;
+  }
+
+  .profile-head {
+    grid-template-columns: 68px minmax(0, 1fr);
+    gap: 13px;
+  }
+
+  .portrait {
+    width: 68px;
+    height: 68px;
+    border-radius: 14px;
+  }
+
+  h1 {
+    font-size: 1.58rem;
+  }
+
+  .role {
+    font-size: 0.9rem;
+  }
+
+  .card-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+/* ---------- Motion and input preferences ---------- */
+@keyframes card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow), 0 8px 20px rgb(23 40 70 / 4%);
+  }
+
+  .skill:hover {
+    transform: translateY(-2px);
+    border-color: rgb(59 131 246 / 40%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
