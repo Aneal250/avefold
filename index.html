@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f5f7fb" />
     <title>Nnaemeka Anaele · Senior Software Engineer</title>
+    <script src="script.js" defer></script>
     <style>
       :root {
         color-scheme: light;
@@ -122,6 +123,13 @@
       .toggle svg {
         width: 17px;
         height: 17px;
+      }
+      .theme-icon-moon,
+      [data-theme="dark"] .theme-icon-sun {
+        display: none;
+      }
+      [data-theme="dark"] .theme-icon-moon {
+        display: block;
       }
       main {
         width: min(100% - 40px, 780px);
@@ -361,7 +369,7 @@
           aria-pressed="false"
         >
           <svg
-            id="themeIcon"
+            class="theme-icon-sun"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -375,6 +383,18 @@
               d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"
             />
           </svg>
+          <svg
+            class="theme-icon-moon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M20.2 15.2A8.5 8.5 0 0 1 8.8 3.8 8.5 8.5 0 1 0 20.2 15.2Z" />
+          </svg>
           <span id="themeLabel">Light mode</span>
         </button>
       </div>
@@ -387,7 +407,7 @@
           <header class="profile-head">
             <img
               class="portrait"
-              src="../AveFold/assets/aneal_suited.jpeg"
+              src="assets/aneal_suited.jpeg"
               alt="Portrait of Nnaemeka Anaele"
             />
             <div>
@@ -422,46 +442,5 @@
         </div>
       </article>
     </main>
-    <script>
-      (() => {
-        const root = document.documentElement;
-        const button = document.getElementById("themeToggle");
-        const label = document.getElementById("themeLabel");
-        const icon = document.getElementById("themeIcon");
-        let savedTheme = null;
-        try {
-          savedTheme = localStorage.getItem("profile-theme");
-        } catch (_) {}
-        const initialTheme =
-          savedTheme === "dark" || savedTheme === "light"
-            ? savedTheme
-            : window.matchMedia("(prefers-color-scheme: dark)").matches
-              ? "dark"
-              : "light";
-        function setTheme(theme) {
-          root.dataset.theme = theme;
-          const dark = theme === "dark";
-          label.textContent = dark ? "Dark mode" : "Light mode";
-          button.setAttribute(
-            "aria-label",
-            `Switch to ${dark ? "light" : "dark"} mode`,
-          );
-          button.setAttribute("aria-pressed", String(dark));
-          icon.innerHTML = dark
-            ? '<path d="M20.2 15.2A8.5 8.5 0 0 1 8.8 3.8 8.5 8.5 0 1 0 20.2 15.2Z"/>'
-            : '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>';
-          document.querySelector('meta[name="theme-color"]').content = dark
-            ? "#090C16"
-            : "#f5f7fb";
-          try {
-            localStorage.setItem("profile-theme", theme);
-          } catch (_) {}
-        }
-        setTheme(initialTheme);
-        button.addEventListener("click", () =>
-          setTheme(root.dataset.theme === "dark" ? "light" : "dark"),
-        );
-      })();
-    </script>
   </body>
 </html>
