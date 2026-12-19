@@ -304,11 +304,65 @@ h1 {
   font-size: 0.78rem;
 }
 
+.contact-download {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 0 13px;
+  border: 1px solid var(--blue);
+  border-radius: 9px;
+  background: var(--blue);
+  color: var(--navy);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 720;
+  cursor: pointer;
+  transition:
+    background-color 160ms var(--ease-ui),
+    box-shadow 160ms var(--ease-ui),
+    transform 160ms var(--ease-ui);
+}
+
+.contact-download svg {
+  width: 17px;
+  height: 17px;
+  flex: 0 0 auto;
+}
+
+.contact-download:hover {
+  transform: translateY(-1px);
+  background: #5795f8;
+  box-shadow: 0 4px 12px rgb(59 131 246 / 24%);
+}
+
+.contact-download:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
 .footer-mark {
   color: var(--blue);
   font-weight: 700;
   letter-spacing: 0.02em;
   white-space: nowrap;
+}
+
+.page-footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 18px;
 }
 
 /* ---------- Responsive layouts ---------- */
@@ -374,6 +428,10 @@ h1 {
   .card-footer {
     margin-top: 26px;
   }
+
+  .page-footer {
+    justify-content: center;
+  }
 }
 
 @media (max-width: 390px) {
@@ -409,6 +467,10 @@ h1 {
   .card-footer {
     align-items: flex-start;
     flex-direction: column;
+  }
+
+  .contact-download {
+    width: 100%;
   }
 }
 
